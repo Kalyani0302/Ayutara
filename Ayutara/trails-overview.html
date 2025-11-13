@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayutara - Innovating Medicine</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons (Bootstrap Icons) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="/assets/style.css" />
+
+  <style>
+        :root {
+            --blue: #1e40af;
+            --blue-light: #dbeafe;
+            --blue-dark: #1e3a8a;
+            --blue-bg: #eff6ff;
+            --navy: #0f172a;
+            --gray: #f8fafc;
+            --steel: #64748b;
+            --radius-xl: 2.5rem;
+            --radius-lg: 1.8rem;
+            --shadow: 0 12px 35px rgba(30, 64, 175, 0.14);
+            --shadow-deep: 0 25px 60px rgba(0, 0, 0, 0.16);
+            --transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gray);
+            color: var(--navy);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO – WAVE BACKGROUND ===== */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--blue-bg) 0%, #dbeafe 100%);
+            padding: 5rem 1rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 200%; height: 40%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom center / cover no-repeat;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 900;
+            color: var(--blue-dark);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero .lead {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: var(--steel);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .molecule {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 2rem;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .molecule::before, .molecule::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: var(--blue);
+            animation: rotate 8s linear infinite;
+        }
+
+        .molecule::before {
+            width: 40px; height: 40px;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 30px rgba(30,64,175,0.4);
+        }
+
+        .molecule::after {
+            width: 30px; height: 30px;
+            bottom: 0; right: 0;
+            box-shadow: 0 0 25px rgba(30,64,175,0.3);
+        }
+
+        .molecule i {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: white;
+            z-index: 2;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes rotate {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* ===== TRIAL PHASES – HORIZONTAL FLOW ===== */
+        .phases {
+            padding: 2rem 0;
+            background: white;
+            position: relative;
+        }
+
+        .phase-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .phase-connector {
+            position: absolute;
+            top: 50%;
+            left: 15%;
+            right: 15%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue-light), var(--blue));
+            z-index: 1;
+            border-radius: 2px;
+        }
+
+        .phase-item {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.8rem;
+            width: 22%;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .phase-item:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .phase-dot {
+            width: 60px;
+            height: 60px;
+            background: var(--blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: 800;
+            font-size: 1.4rem;
+            box-shadow: 0 8px 25px rgba(30,64,175,0.3);
+        }
+
+        .phase-title {
+            font-weight: 700;
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-desc {
+            font-size: 0.9rem;
+            color: var(--steel);
+        }
+
+        /* ===== ACTIVE TRIALS – CARD GRID ===== */
+        .trials {
+            padding: 6rem 0;
+            background: var(--blue-bg);
+        }
+
+        .trial-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .trial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .trial-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--blue);
+            color: white;
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .trial-img {
+            height: 180px;
+            background: var(--blue-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trial-img i {
+            font-size: 3.5rem;
+            color: var(--blue);
+            opacity: 0.2;
+        }
+
+        .trial-body {
+            padding: 1.8rem;
+        }
+
+        .trial-title {
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.8rem;
+            font-size: 1.15rem;
+        }
+
+        .trial-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+            color: var(--steel);
+        }
+
+        .trial-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-trial {
+            background: var(--blue);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-trial:hover {
+            background: var(--blue-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ===== STATS COUNTER ===== */
+        .stats {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--steel);
+            font-weight: 600;
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h3 {
+            font-size: clamp(2rem, 6vw, 2.6rem);
+            font-weight: 900;
+            margin-bottom: 1.2rem;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--blue);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 4rem 0 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #bfdbfe;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .phase-flow { flex-direction: column; gap: 2rem; }
+            .phase-connector { display: none; }
+            .phase-item { width: 80%; }
+            .molecule { width: 130px; height: 130px; }
+            .molecule i { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero { min-height: 70vh; padding: 4rem 1rem; }
+            .trial-img { height: 150px; }
+            .trial-img i { font-size: 3rem; }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 { font-size: 2.8rem; }
+            .phase-item { width: 100%; padding: 1.5rem; }
+            .stat-number { font-size: 2.2rem; }
+        }
+
+        @media (hover: none) {
+            .phase-item:hover, .trial-card:hover, .btn-cta:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE LOADER WITH "Loading..." TEXT ANIMATION -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-text">
+      <span>A</span><span>y</span><span>u</span><span>t</span><span>a</span><span>r</span><span>a</span>
+      <span>.</span><span>.</span><span>.</span>
+    </div>
+  </div>
+  <!-- Navigation -->
+   <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <!-- Logo and Brand -->
+      <a class="navbar-brand" style="gap: 16px;" href="index.html">
+        <div class="logo-icon">
+            <img src="/assets/Ayutara-Logo.webp" alt="Ayutara Logo" style="width:60px; height:60px; border-radius: 50px;">
+        </div>
+        
+      </a>
+      
+      <!-- Mobile Toggle Button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navigation Items -->
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ms-auto">
+          <!-- Home -->
+          <li class="nav-item">
+            <a class="nav-link " href="index.html">Home</a>
+          </li>
+
+          <!-- About -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="" id="aboutDropdown" role="button" data-bs-toggle="dropdown">
+              About
+            </a>
+            <ul class="dropdown-menu">
+               <li><a class="dropdown-item" href="about-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="leadership.html">Leadership</a></li>
+              <li><a class="dropdown-item" href="board.html">Board</a></li>
+              <li><a class="dropdown-item" href="cab.html">CAB</a></li>
+            </ul>
+          </li>
+
+          <!-- Tech -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="contact.html" id="techDropdown" role="button" data-bs-toggle="dropdown">
+              Technology
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="tech-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="tech-PDE4 Prodrug.html">PDE4 Prodrug</a></li>
+              <li><a class="dropdown-item" href="tech-precision.html">Precision</a></li>
+              <li><a class="dropdown-item" href="publications.html">Publications</a></li>
+            </ul>
+          </li>
+
+          <!-- Pipeline -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="pipeline.overview.html" id="pipelineDropdown" role="button" data-bs-toggle="dropdown">
+              Pipeline
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="pipeline.overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="pali-2108.html">PALI-2108</a></li>
+            </ul>
+          </li>
+
+          <!-- Clinical Trials -->
+          <li class="nav-item dropdown">
+            <a class="nav-link active dropdown-toggle" href="trails-overview.html" id="clinicalDropdown" role="button" data-bs-toggle="dropdown">
+              Clinical Trials
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="trails-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="clinical-pali-2108.html">Clinical PALI-2108</a></li>
+            </ul>
+          </li>
+
+          <!-- Investors -->
+          <li class="nav-item dropdown">
+            <a class="nav-link  dropdown-toggle" href="Investors-overview.html" id="investorsDropdown" role="button" data-bs-toggle="dropdown">
+              Investors
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="Investors-overview.html">Overview</a></li>
+              <li><a class="dropdown-item" href="press.html">Press</a></li>
+              <li><a class="dropdown-item" href="events.html">Events</a></li>
+              <li><a class="dropdown-item" href="presentations.html">Presentations</a></li>
+              <li><a class="dropdown-item" href="analyst-coverage.html">Analyst Coverage</a></li>
+              <li><a class="dropdown-item" href="investor-contacts.html">Investor Contacts</a></li>
+              <li><a class="dropdown-item" href="stock-info.html">Stock Info</a></li>
+              <li><a class="dropdown-item" href="sec-filings.html">SEC Filings</a></li>
+              <li><a class="dropdown-item" href="governance.html">Governance</a></li>
+              <li><a class="dropdown-item" href="email-alerts.html">Email Alerts</a></li>
+              <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+            </ul>
+          </li>
+
+          <!-- Contact -->
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+
+    <!-- HERO – WAVE BACKGROUND -->
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <div class="molecule">
+                <i class="bi bi-capsule"></i>
+            </div>
+            <h1>Clinical Trials</h1>
+            <p class="lead">Learn about ongoing and upcoming clinical studies at Ayutara.</p>
+            <p>Advancing precision medicine through rigorous, ethical, and innovative research in oncology, neurology, and rare diseases.</p>
+        </div>
+    </section>
+
+    <!-- TRIAL PHASES -->
+    <section class="phases">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold" data-aos="fade-up">Trial Journey</h2>
+            <div class="phase-flow">
+                <div class="phase-connector"></div>
+                <div class="phase-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="phase-dot">I</div>
+                    <h5 class="phase-title">Safety & Dosage</h5>
+                    <p class="phase-desc">First-in-human studies to evaluate safety and optimal dosing.</p>
+                </div>
+                <div class="phase-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="phase-dot">II</div>
+                    <h5 class="phase-title">Efficacy</h5>
+                    <p class="phase-desc">Assess therapeutic effect in targeted patient population.</p>
+                </div>
+                <div class="phase-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="phase-dot">III</div>
+                    <h5 class="phase-title">Confirmation</h5>
+                    <p class="phase-desc">Large-scale trials to confirm efficacy and monitor side effects.</p>
+                </div>
+                <div class="phase-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="phase-dot">IV</div>
+                    <h5 class="phase-title">Post-Market</h5>
+                    <p class="phase-desc">Long-term safety and real-world effectiveness monitoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVE TRIALS -->
+    <section class="trials">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold" data-aos="fade-up">Active Studies</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="trial-card position-relative">
+                        <span class="trial-badge">Phase III</span>
+                        <div class="trial-img">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                        <div class="trial-body">
+                            <h5 class="trial-title">AT-301: Alzheimer's Disease</h5>
+                            <div class="trial-meta">
+                                <span><i class="bi bi-geo-alt"></i> India, USA</span>
+                                <span><i class="bi bi-people"></i> 1,200 patients</span>
+                            </div>
+                            <p class="text-muted small">Novel tau protein inhibitor for early-stage Alzheimer's. Recruiting.</p>
+                            <button class="btn-trial">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="trial-card position-relative">
+                        <span class="trial-badge">Phase II</span>
+                        <div class="trial-img">
+                            <i class="bi bi-droplet"></i>
+                        </div>
+                        <div class="trial-body">
+                            <h5 class="trial-title">AT-105: Rare Blood Disorder</h5>
+                            <div class="trial-meta">
+                                <span><i class="bi bi-geo-alt"></i> India, EU</span>
+                                <span><i class="bi bi-people"></i> 180 patients</span>
+                            </div>
+                            <p class="text-muted small">Gene therapy for Hemophilia B. Active, not recruiting.</p>
+                            <button class="btn-trial">View Results</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="trial-card position-relative">
+                        <span class="trial-badge">Phase I</span>
+                        <div class="trial-img">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="trial-body">
+                            <h5 class="trial-title">AT-720: Immunotherapy</h5>
+                            <div class="trial-meta">
+                                <span><i class="bi bi-geo-alt"></i> India</span>
+                                <span><i class="bi bi-people"></i> 45 patients</span>
+                            </div>
+                            <p class="text-muted small">CAR-T cell therapy for relapsed lymphoma. First cohort completed.</p>
+                            <button class="btn-trial">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="12">0</div>
+                        <div class="stat-label">Active Trials</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="8">0</div>
+                        <div class="stat-label">Therapeutic Areas</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="3200">0</div>
+                        <div class="stat-label">Patients Enrolled</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="94">0</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" data-aos="fade-up">
+        <div class="container">
+            <h3>Participate in Groundbreaking Research</h3>
+            <p>Join a clinical trial and help shape the future of medicine.</p>
+            <button class="btn-cta">
+                <i class="bi bi-search"></i> Find a Trial
+            </button>
+        </div>
+    </section>
+
+    
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 80,
+            easing: 'ease-out-quart'
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('[data-count]');
+        const speed = 200;
+
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(updateCount, 15);
+                } else {
+                    counter.innerText = target + (counter.innerText.includes('%') ? '%' : '');
+                }
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            }, { threshold: 0.5 });
+
+            observer.observe(counter);
+        });
+    </script>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5 mb-lg-0">
+          <div class="footer-logo" style="gap: 16px;">
+            <div class="logo-icon">
+              <img src="/assets/Ayutara-Logo.webp" alt="Ayutara Logo" style="width:75px; height:75px;">
+            </div>
+            Ayutara
+          </div>
+          <p class="footer-about">Ayutara Therapeutics is dedicated to developing novel, oral small-molecule therapies for chronic inflammatory diseases with significant unmet medical needs.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+          <h5 class="footer-heading">Company</h5>
+          <ul class="footer-links">
+            <li><a href="about-overview.html">About Us</a></li>
+            <li><a href="leadership.html">Leadership</a></li>
+            <li><a href="board.html">Board</a></li>
+            <li><a href="presentations.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+          <h5 class="footer-heading">Technology</h5>
+          <ul class="footer-links">
+            <li><a href="contact.html">Our Approach</a></li>
+            <li><a href="tech-PDE4 Prodrug.html">PDE4 Prodrug</a></li>
+            <li><a href="tech-precision.html">Precision</a></li>
+            <li><a href="publications.html">Publications</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5 class="footer-heading">Investors</h5>
+          <ul class="footer-links">
+            <li><a href="Investors-overview.html">Overview</a></li>
+            <li><a href="stock-info.html">Stock Info</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="sec-filings.html">SEC Filings</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5 class="footer-heading">Resources</h5>
+          <ul class="footer-links">
+            <li><a href="pipeline.overview.html">Pipeline</a></li>
+            <li><a href="trails-overview.html">Clinical Trials</a></li>
+            <li><a href="press.html">News</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Ayutara Therapeutics. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+<script src="/assets/script.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    
+  
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPage = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+          link.classList.add('active');
+
+          const dropdownToggle = link.closest('.dropdown-menu')?.previousElementSibling;
+          if (dropdownToggle) {
+            dropdownToggle.classList.add('active');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
